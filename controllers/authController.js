@@ -36,12 +36,12 @@ exports.login = async (req, res) => {
       // })
       .select("-password -__v");
 
-    res.cookie("token", token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "Strict",
-      maxAge: 2 * 60 * 60 * 1000, // 2 hours
-    });
+  res.cookie("token", token, {
+    httpOnly: true,
+    secure: true,
+    sameSite: "None", 
+    maxAge: 2 * 60 * 60 * 1000,
+  });
 
     res.status(200).json({
       success: true,
