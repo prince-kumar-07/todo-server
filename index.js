@@ -17,29 +17,28 @@ const allowedOrigins = [
   "https://699c5de66c04038824fa1ef2--todo-app-princekumar.netlify.app"
 ];
 
-const corsOptions = {
-  origin: function (origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) {
-      callback(null, true);
-    } else {
-      callback(new Error("Not allowed by CORS"));
-    }
-  },
-  credentials: true,
-};
-
-app.use(cors(corsOptions));
-app.options("*", cors(corsOptions)); 
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(null, false); // don't throw error
+      }
+    },
+    credentials: true,
+  })
+);
 
 app.use(express.json());
 
 app.use("/api/v1", todoRoutes);
 
-dbConnect();
-
 app.get("/", (req, res) => {
-  res.send(`<h1>This is Homepage baby</h1>`);
+  res.send("<h1>This is Homepage baby</h1>");
 });
+
+dbConnect();
 
 app.listen(PORT, () => {
   console.log(`Server started successfully at ${PORT}`);
